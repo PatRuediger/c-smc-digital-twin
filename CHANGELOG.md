@@ -1,5 +1,15 @@
 # Changelog
 
+## 2026-12-14: Documentation of pipeline, file formats and datasets
+
+New folder `docs/` with the software and data details that accompany the paper
+(its Appendix A): `pipeline.md` (components, setup and analysis phases, density and
+AoLP computation, hard-coded physics parameters), `annotations.md` (file naming,
+oriented-box labels, CSV points, density maps), `datasets.md` (CSRNet and notebook
+splits and layouts) and `reproducibility.md` (seeding, configuration archive, SQLite
+schema, cluster sweeps, FAIR mapping). The pages describe the code as it is and mark
+where the paper's description differs. README links to `docs/`. No code changes.
+
 ## 2026-11-27: CSRNet inference preprocessing fixed
 
 `methods_comparison/csrnet_infer.py` fed the network grayscale input without the
