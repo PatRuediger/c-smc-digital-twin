@@ -13,10 +13,11 @@ NVIDIA V100 GPU, using Blender 4.0 with the Cycles renderer at a resolution of
 512 x 512 px. The job template in `generate_batch_scripts.py` requests the same node
 shape (`-N 1`, `-n 8`, `--mem=48G`, `--gres=gpu:1`).
 
-> **Note.** The committed base scene `StripsGen_outLetSimulation_init.blend` was saved
-> with Blender 4.4 and stores `BLENDER_EEVEE_NEXT` as its render engine. Renderer and
-> Blender version above are those reported for the paper's runs; with the committed
-> file, check `Render Properties > Render Engine` before comparing run times.
+> **Note.** The paper's dataset was generated on the cluster with Blender 4.0 and Cycles.
+> The committed base scene `StripsGen_outLetSimulation_init.blend` was later saved with
+> Blender 4.4 and stores `BLENDER_EEVEE_NEXT` as its render engine. To reproduce the
+> paper's setup, set `Render Properties > Render Engine` to Cycles before comparing run
+> times.
 
 ## What is timed
 
