@@ -224,8 +224,13 @@ metrics at the Ultralytics default of 300 detections per image and, separately, 
 the limit raised (`max_det=1500` in the evaluation) because the densest frames contain
 up to 660 strips.
 
-> **Note.** The paper describes a stratified 70 / 15 / 15 split by seed, frame and density
-> level, with a YAML file that also carries reproducibility metadata. Neither path 1
-> nor path 2 does that: path 1 is a per-run 60 / 20 / 20 split (300 / 100 / 100), path 2
-> a random 80 / 20 split, and `data.yaml` holds paths and class names only. Path 3 splits
-> by generation run into training and validation only.
+## Which path the paper's numbers come from
+
+The paper's Appendix B lists the training and evaluation settings; this page holds the
+dataset builders and split files behind them.
+
+- CSRNet count errors (frame-level split) and the run-disjoint check: path 1.
+- YOLO11s-OBB detector (440 training, 220 validation frames): path 3.
+- Axis-aligned YOLO11 sweep over five model scales (576 training, 144 validation
+  images): no script in this repository rebuilds this dataset. Path 2 produces a split of
+  the same 80 / 20 ratio, but from a single run folder.
