@@ -100,7 +100,8 @@ computation fails, the row is written with `image_path_aolp` empty.
   separate jobs. The committed `submit_all_jobs.sh` and the module lines in the
   templates are specific to the authors' cluster and need adapting.
 
-The paper's sweep (5 strip counts x 4 belt speeds, five seeds each) was produced this way.
+The paper's sweep (5 strip counts x 4 belt speeds, five seeds each) was produced this way. Its hardware and run times are
+in [compute.md](compute.md).
 
 ## FAIR mapping
 

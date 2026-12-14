@@ -76,9 +76,6 @@ in-plane orientation is drawn over the full circle, so the deposited strip orien
 are not restricted to a narrow band around the belt direction. The key
 `max_rotation_degrees` is read into `SimulationConfig` but not used by the current code.
 
-> **Note.** The paper describes yaw in [-5, 5] degrees, pitch and roll in [-10, 10]
-> degrees. The code above is what runs.
-
 ### Spawn schedule
 
 Strips are scheduled in index order. For a strip with planned frame *f*, the code checks
@@ -94,11 +91,6 @@ On a conflict the strip is delayed by one frame and checked again, at most 50 fr
 past its planned frame. Spawn positions share the same x and z
 (`outlet_x_pos`, `outlet_z_pos + spawn_height_offset`), so in practice the distance is
 the difference in y.
-
-> **Note.** The paper describes the safe distance as the maximum of the half-extents plus
-> a fall-distance estimate plus the clearance. In the code the fall distance is a
-> separate condition, not a term of the sum, and the half-extents enter as diagonal
-> lengths.
 
 ## Physics bake
 
@@ -125,9 +117,6 @@ These values are set in code, not in `config.json`. Change them in the file name
 
 Gravity, the rigid-body time step, lighting and the render engine come from the `.blend`
 file.
-
-> **Note.** The paper says strip mass is computed from geometry and a material density.
-> The code sets a constant mass.
 
 ## Analysis phase
 
@@ -159,10 +148,6 @@ The measurement box is an axis-aligned box given by `measurement_box_center` and
   the box boundary.
 - `density_3d = V_strips / V_box`. `strips_inside_box_count` is the number of candidates
   whose intersected volume exceeds 1e-9.
-
-> **Note.** The paper describes membership by "at least one of eight corners inside the
-> box" and adding the full strip volume. The code uses bounding-box overlap and the
-> clipped volume, so it does not overestimate at the boundary.
 
 `strips_inside_box_count` is the count that `methods_comparison/` uses as the ground-truth
 strip count of a frame (`methods_comparison/_constants.py`, `EXP09_COL_GT_COUNT`).
@@ -217,10 +202,6 @@ written as a grey value into the R, G and B channels of a float image, and saved
 by Blender. The quantisation to the PNG's integer range and any colour-space handling
 are done by Blender's image writer with the settings of the scene; the code applies no
 explicit floor or rounding.
-
-> **Note.** The paper states a single-argument arctan with epsilon 1e-6 and an explicit
-> floor to [0, 255]. The code uses `atan2` with epsilon 1e-9 and leaves the 8-bit
-> conversion to Blender.
 
 Only the AoLP is computed. DoLP and intensity images are not written; the four analyzer
 images are kept, so both can be derived from them afterwards.
