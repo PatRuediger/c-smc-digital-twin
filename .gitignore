@@ -42,3 +42,11 @@ methods_comparison/fusion_log.json
 methods_comparison/fusion_norm.json
 methods_comparison/preflight/ttk_pilot_cache/
 methods_comparison/preflight/aolp_histograms.pdf
+
+# Example dataset: keep its database and run configurations
+!examples/sample_dataset/Exp_09/*/stripGen_results.db
+!examples/sample_dataset/Exp_09/*/config_*.json
+
+# Run-disjoint check: local checkpoints and materialised datasets (results/ is tracked)
+methods_comparison/run_disjoint_check/ckpt_*/
+methods_comparison/run_disjoint_check/csrnet_data_*/

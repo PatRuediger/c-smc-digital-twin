@@ -1,0 +1,33 @@
+{
+  "n_frames": 573,
+  "n_runs": 20,
+  "n_excluded_identical": 87,
+  "runs_in_frame_train": 20,
+  "seed0": {
+    "mae_frame_ckpt": 20.26,
+    "mae_run_ckpt": 17.52,
+    "diff_frame_minus_run": 2.74,
+    "ci_run_bootstrap": [
+      -0.18,
+      5.67
+    ]
+  },
+  "seed1": {
+    "mae_frame_ckpt": 19.74,
+    "mae_run_ckpt": 17.45,
+    "diff_frame_minus_run": 2.29,
+    "ci_run_bootstrap": [
+      1.46,
+      3.15
+    ]
+  },
+  "seed2": {
+    "mae_frame_ckpt": 18.82,
+    "mae_run_ckpt": 16.79,
+    "diff_frame_minus_run": 2.04,
+    "ci_run_bootstrap": [
+      0.92,
+      3.24
+    ]
+  }
+}

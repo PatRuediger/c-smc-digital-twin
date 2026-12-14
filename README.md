@@ -95,6 +95,10 @@ To override the Blender path:
 BLENDER_PATH=/path/to/blender python run_simulation.py config.json
 ```
 
+## Documentation
+
+Pipeline phases, output files and naming, label and point formats, dataset splits, the SQLite schema and reproducibility notes are documented in [docs/](docs/README.md).
+
 ## Repository Layout
 
 ```

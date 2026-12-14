@@ -1,0 +1,9 @@
+stem,run_folder,number_of_strips,belt_speed,random_seed,measurement_frame,strips_inside_box_count,density_regime,density_2d,density_3d,n_labels,density_map_sum
+20251125_114549_943d848a_seed7_frame0650_aolp,Exp_09_Polarized_OBB_strips1000_speedneg005,1000,-0.05,7,650,232,medium,0.2921,0.0812,232,229.428
+20251125_114549_943d848a_seed7_frame1550_aolp,Exp_09_Polarized_OBB_strips1000_speedneg005,1000,-0.05,7,1550,47,low,0.0563,0.0165,47,45.505
+20251125_134140_16517bfd_seed7_frame0350_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,7,350,116,low,0.1142,0.0405,116,110.556
+20251125_134140_16517bfd_seed7_frame0850_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,7,850,306,medium,0.3061,0.1069,306,298.804
+20251125_134140_16517bfd_seed7_frame0950_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,7,950,352,medium,0.3488,0.1231,352,346.241
+20251125_134140_16517bfd_seed7_frame1350_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,7,1350,493,high,0.4923,0.1725,493,486.693
+20251125_134140_16517bfd_seed7_frame1950_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,7,1950,693,high,0.6739,0.2426,693,684.613
+20251125_142110_00d32665_seed44_frame0950_aolp,Exp_09_Polarized_OBB_strips2000_speedneg00075,2000,-0.0075,44,950,301,medium,0.3114,0.1053,301,295.72

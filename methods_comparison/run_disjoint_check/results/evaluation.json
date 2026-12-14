@@ -1,0 +1,440 @@
+{
+  "reference_original_checkpoint_frame": {
+    "n": 100,
+    "n_runs": 69,
+    "mae": 20.43,
+    "mae_ci_frame": [
+      16.61,
+      24.32
+    ],
+    "mae_ci_run": [
+      16.12,
+      25.65
+    ],
+    "rmse": 28.38,
+    "r": 0.9892,
+    "slope": 0.914,
+    "bias": -10.19,
+    "pred_range": [
+      4,
+      585
+    ],
+    "mae_low": 8.28,
+    "mae_low_ci": [
+      6.44,
+      10.31
+    ],
+    "bias_low": 2.78,
+    "n_low": 32,
+    "mae_medium": 16.95,
+    "mae_medium_ci": [
+      13.13,
+      21.33
+    ],
+    "bias_medium": -3.05,
+    "n_medium": 39,
+    "mae_high": 38.52,
+    "mae_high_ci": [
+      30.07,
+      46.83
+    ],
+    "bias_high": -34.1,
+    "n_high": 29
+  },
+  "ckpt_frame_s0/test": {
+    "n": 100,
+    "n_runs": 69,
+    "mae": 20.74,
+    "mae_ci_frame": [
+      16.66,
+      24.9
+    ],
+    "mae_ci_run": [
+      15.82,
+      26.4
+    ],
+    "rmse": 29.28,
+    "r": 0.9907,
+    "slope": 0.931,
+    "bias": -16.84,
+    "pred_range": [
+      -4,
+      590
+    ],
+    "mae_low": 7.97,
+    "mae_low_ci": [
+      5.25,
+      11.0
+    ],
+    "bias_low": -6.59,
+    "n_low": 32,
+    "mae_medium": 17.23,
+    "mae_medium_ci": [
+      12.95,
+      22.1
+    ],
+    "bias_medium": -11.28,
+    "n_medium": 39,
+    "mae_high": 39.55,
+    "mae_high_ci": [
+      30.97,
+      47.93
+    ],
+    "bias_high": -35.62,
+    "n_high": 29,
+    "best_epoch": 98,
+    "val_mae": 17.35
+  },
+  "ckpt_frame_s1/test": {
+    "n": 100,
+    "n_runs": 69,
+    "mae": 21.73,
+    "mae_ci_frame": [
+      17.57,
+      26.12
+    ],
+    "mae_ci_run": [
+      16.68,
+      27.63
+    ],
+    "rmse": 30.59,
+    "r": 0.9884,
+    "slope": 0.929,
+    "bias": -15.61,
+    "pred_range": [
+      -6,
+      588
+    ],
+    "mae_low": 8.38,
+    "mae_low_ci": [
+      5.88,
+      11.31
+    ],
+    "bias_low": -5.62,
+    "n_low": 32,
+    "mae_medium": 18.33,
+    "mae_medium_ci": [
+      13.87,
+      23.44
+    ],
+    "bias_medium": -8.64,
+    "n_medium": 39,
+    "mae_high": 41.03,
+    "mae_high_ci": [
+      31.86,
+      49.66
+    ],
+    "bias_high": -36.0,
+    "n_high": 29,
+    "best_epoch": 71,
+    "val_mae": 18.51
+  },
+  "ckpt_frame_s2/test": {
+    "n": 100,
+    "n_runs": 69,
+    "mae": 20.08,
+    "mae_ci_frame": [
+      16.14,
+      24.2
+    ],
+    "mae_ci_run": [
+      15.13,
+      25.75
+    ],
+    "rmse": 28.57,
+    "r": 0.9896,
+    "slope": 0.942,
+    "bias": -14.74,
+    "pred_range": [
+      -5,
+      600
+    ],
+    "mae_low": 8.28,
+    "mae_low_ci": [
+      5.5,
+      11.59
+    ],
+    "bias_low": -5.72,
+    "n_low": 32,
+    "mae_medium": 17.97,
+    "mae_medium_ci": [
+      13.36,
+      23.21
+    ],
+    "bias_medium": -10.18,
+    "n_medium": 39,
+    "mae_high": 35.93,
+    "mae_high_ci": [
+      27.44,
+      44.52
+    ],
+    "bias_high": -30.83,
+    "n_high": 29,
+    "best_epoch": 93,
+    "val_mae": 17.4
+  },
+  "ckpt_run_s0/test": {
+    "n": 100,
+    "n_runs": 20,
+    "mae": 16.31,
+    "mae_ci_frame": [
+      13.63,
+      19.02
+    ],
+    "mae_ci_run": [
+      12.01,
+      21.05
+    ],
+    "rmse": 21.49,
+    "r": 0.9905,
+    "slope": 0.967,
+    "bias": -3.27,
+    "pred_range": [
+      5,
+      602
+    ],
+    "mae_low": 10.43,
+    "mae_low_ci": [
+      8.13,
+      12.89
+    ],
+    "bias_low": 1.03,
+    "n_low": 37,
+    "mae_medium": 19.12,
+    "mae_medium_ci": [
+      14.85,
+      23.74
+    ],
+    "bias_medium": -0.94,
+    "n_medium": 34,
+    "mae_high": 20.52,
+    "mae_high_ci": [
+      14.34,
+      27.69
+    ],
+    "bias_high": -11.48,
+    "n_high": 29,
+    "best_epoch": 78,
+    "val_mae": 19.7
+  },
+  "ckpt_run_s0/test_full": {
+    "n": 660,
+    "n_runs": 20,
+    "mae": 17.74,
+    "mae_ci_frame": [
+      16.45,
+      19.03
+    ],
+    "mae_ci_run": [
+      12.67,
+      23.97
+    ],
+    "rmse": 24.53,
+    "r": 0.9897,
+    "slope": 0.942,
+    "bias": -5.6,
+    "pred_range": [
+      5,
+      604
+    ],
+    "mae_low": 8.61,
+    "mae_low_ci": [
+      7.76,
+      9.56
+    ],
+    "bias_low": 2.02,
+    "n_low": 220,
+    "mae_medium": 18.52,
+    "mae_medium_ci": [
+      16.9,
+      20.19
+    ],
+    "bias_medium": 2.43,
+    "n_medium": 219,
+    "mae_high": 26.05,
+    "mae_high_ci": [
+      23.23,
+      28.95
+    ],
+    "bias_high": -21.15,
+    "n_high": 221,
+    "best_epoch": 78,
+    "val_mae": 19.7
+  },
+  "ckpt_run_s1/test": {
+    "n": 100,
+    "n_runs": 20,
+    "mae": 15.82,
+    "mae_ci_frame": [
+      13.01,
+      19.07
+    ],
+    "mae_ci_run": [
+      10.85,
+      21.57
+    ],
+    "rmse": 22.04,
+    "r": 0.9913,
+    "slope": 0.967,
+    "bias": -8.38,
+    "pred_range": [
+      1,
+      595
+    ],
+    "mae_low": 9.84,
+    "mae_low_ci": [
+      7.27,
+      12.7
+    ],
+    "bias_low": -4.05,
+    "n_low": 37,
+    "mae_medium": 17.65,
+    "mae_medium_ci": [
+      13.09,
+      22.94
+    ],
+    "bias_medium": -7.0,
+    "n_medium": 34,
+    "mae_high": 21.31,
+    "mae_high_ci": [
+      14.59,
+      29.17
+    ],
+    "bias_high": -15.52,
+    "n_high": 29,
+    "best_epoch": 97,
+    "val_mae": 17.75
+  },
+  "ckpt_run_s1/test_full": {
+    "n": 660,
+    "n_runs": 20,
+    "mae": 17.49,
+    "mae_ci_frame": [
+      16.16,
+      18.9
+    ],
+    "mae_ci_run": [
+      11.56,
+      24.91
+    ],
+    "rmse": 25.2,
+    "r": 0.9906,
+    "slope": 0.943,
+    "bias": -10.72,
+    "pred_range": [
+      1,
+      599
+    ],
+    "mae_low": 8.18,
+    "mae_low_ci": [
+      7.28,
+      9.17
+    ],
+    "bias_low": -3.14,
+    "n_low": 220,
+    "mae_medium": 16.38,
+    "mae_medium_ci": [
+      14.72,
+      18.15
+    ],
+    "bias_medium": -3.92,
+    "n_medium": 219,
+    "mae_high": 27.87,
+    "mae_high_ci": [
+      24.85,
+      30.9
+    ],
+    "bias_high": -25.01,
+    "n_high": 221,
+    "best_epoch": 97,
+    "val_mae": 17.75
+  },
+  "ckpt_run_s2/test": {
+    "n": 100,
+    "n_runs": 20,
+    "mae": 15.34,
+    "mae_ci_frame": [
+      12.57,
+      18.49
+    ],
+    "mae_ci_run": [
+      10.47,
+      21.07
+    ],
+    "rmse": 21.47,
+    "r": 0.9913,
+    "slope": 0.968,
+    "bias": -6.92,
+    "pred_range": [
+      4,
+      600
+    ],
+    "mae_low": 9.41,
+    "mae_low_ci": [
+      7.0,
+      12.16
+    ],
+    "bias_low": -1.78,
+    "n_low": 37,
+    "mae_medium": 17.18,
+    "mae_medium_ci": [
+      12.59,
+      22.56
+    ],
+    "bias_medium": -6.71,
+    "n_medium": 34,
+    "mae_high": 20.76,
+    "mae_high_ci": [
+      14.21,
+      28.07
+    ],
+    "bias_high": -13.72,
+    "n_high": 29,
+    "best_epoch": 94,
+    "val_mae": 16.94
+  },
+  "ckpt_run_s2/test_full": {
+    "n": 660,
+    "n_runs": 20,
+    "mae": 16.89,
+    "mae_ci_frame": [
+      15.56,
+      18.2
+    ],
+    "mae_ci_run": [
+      11.18,
+      24.24
+    ],
+    "rmse": 24.36,
+    "r": 0.9907,
+    "slope": 0.943,
+    "bias": -8.69,
+    "pred_range": [
+      4,
+      603
+    ],
+    "mae_low": 7.94,
+    "mae_low_ci": [
+      7.05,
+      8.89
+    ],
+    "bias_low": -0.25,
+    "n_low": 220,
+    "mae_medium": 16.07,
+    "mae_medium_ci": [
+      14.46,
+      17.87
+    ],
+    "bias_medium": -2.89,
+    "n_medium": 219,
+    "mae_high": 26.62,
+    "mae_high_ci": [
+      23.62,
+      29.55
+    ],
+    "bias_high": -22.84,
+    "n_high": 221,
+    "best_epoch": 94,
+    "val_mae": 16.94
+  }
+}
