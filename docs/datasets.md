@@ -26,7 +26,8 @@ Used for the density-estimation and counting results in `methods_comparison/`.
   possibly the same seed, appear in all three subsets.
 
 The resulting split is committed as `methods_comparison/splits.json`. Each entry holds
-`image_path` (AoLP image, relative to the experiment root), `gt_count`
+`image_path` (AoLP image, stored as `Exp_09/<run folder>/imgs/...`, that is relative to
+the parent of the experiment root), `gt_count`
 (`strips_inside_box_count`), `density_regime`, `run_id` (run folder name) and `frame_id`.
 The tests in `methods_comparison/tests/test_data.py` call `build_splits` with seed 42;
 the seed used for the committed file is not recorded in it.
@@ -51,6 +52,57 @@ label file for each AoLP image is found by removing `_aolp` from the stem and lo
 the run's `imgs/` folder. The test subset is not materialised; `methods_comparison/run_eval.py`
 reads it from `splits.json` directly. `csrnet/train_csrnet.py` reads this layout through
 `CSRNetDataset` (`root_dir/images/<split>`, `root_dir/points_annotations/<split>`).
+
+### Run-disjoint check
+
+`splits.json` is a frame-level split: 68 of the 69 generation runs (configuration and
+seed) that contribute test frames also contribute training frames, and frames of one
+run are strongly correlated. `methods_comparison/run_disjoint_check/` repeats the CSRNet
+experiment with a split by generation run and compares both.
+
+| | Frame-level split (`splits.json`) | Run-disjoint split (`splits_run_disjoint.json`) |
+|---|---|---|
+| Unit sampled per configuration | frames | generation runs, then frames |
+| Runs per configuration | all 5 runs feed every subset | 3 train / 1 val / 1 test |
+| Frames per configuration | 15 / 5 / 5 | 15 / 5 / 5, drawn from those runs |
+| Frames in total | 300 / 100 / 100 | 300 / 100 / 100 |
+| Runs in total | train, val and test share runs | 60 / 20 / 20, disjoint |
+| Additional subset | none | `test_full`: all 33 frames of each of the 20 test runs, 660 frames |
+
+`run_disjoint.py`, `build_run_disjoint_split`, processes the configurations in sorted
+order with one `random.Random(0)`: it shuffles the sorted list of the five runs, assigns
+the first three to train, the fourth to val and the fifth to test, and samples 15, 5 and
+5 frames from the pooled frames of those runs. It stops if a configuration does not have
+exactly five runs, and checks that no run appears in two subsets. Rebuilt from the
+paper's corpus, it reproduces the committed `splits_run_disjoint.json` byte for byte.
+Entries have the same fields and path form as `splits.json`.
+
+```
+export EXP09_ROOT=<path/to/Exp_09>
+python -m methods_comparison.run_disjoint_check.run_disjoint split
+python -m methods_comparison.run_disjoint_check.run_disjoint materialize --split run    # and --split frame
+sh methods_comparison/run_disjoint_check/run_chain.sh       # train + eval, seeds 0, 1, 2, both splits
+python -m methods_comparison.run_disjoint_check.evaluate    # evaluation.json / .csv
+python -m methods_comparison.run_disjoint_check.paired      # paired.json / .csv
+```
+
+Training follows `csrnet/train_csrnet.py` (Adam, learning rate 1e-5, batch 16,
+100 epochs, summed MSE, checkpoint with the best validation MAE kept), with a fixed
+training seed. Checkpoints and materialised datasets stay in `ckpt_<split>_s<seed>/` and
+`csrnet_data_<split>/` and are not part of the repository. `results/` holds what the
+reported numbers are computed from: per checkpoint the training log, the best epoch and
+the test predictions (`results/ckpt_<split>_s<seed>/`), the predictions of the original
+checkpoint on the frame-level test split (`reference_frame_split_csrnet.csv`), the
+metrics with frame and cluster (run) bootstrap confidence intervals (`evaluation.*`,
+reproducible from `results/` with `evaluate --ckpt-root methods_comparison/run_disjoint_check/results`),
+and the paired comparison of frame-split and run-disjoint checkpoints on the 573 frames
+of `test_full` that are not in the frame-level train or val subsets (`paired.*`; needs
+the frame-split checkpoints).
+
+Rerunning `evaluate` on `results/` reproduces `evaluation.json` exactly. Rerunning
+`paired` with the same checkpoints on the same machine (Apple MPS) changed one frame-split
+prediction by one strip and one confidence bound in `paired.json` by 0.01; GPU inference
+is not guaranteed to be bit-identical.
 
 ## Path 2: notebook datasets for YOLO and CSRNet
 

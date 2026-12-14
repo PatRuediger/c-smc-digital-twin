@@ -1,6 +1,6 @@
 # Changelog
 
-## 2026-12-14: OBB dataset builder, Fig. 1D check, example dataset
+## 2026-12-14: OBB dataset builder, Fig. 1D check, example dataset, run-disjoint check
 
 - `yolo/obb_convert.py` converts the six-field oriented-box labels to the Ultralytics
   OBB corner format. `yolo/build_obb_dataset.py` builds the run-disjoint AoLP dataset of
@@ -18,6 +18,13 @@
   density maps. `examples/make_sample_dataset.py` builds it from a full corpus and
   regenerates the derived files. `.gitignore` keeps the example's database and
   configuration files.
+- `methods_comparison/run_disjoint_check/`: CSRNet trained and evaluated on a split by
+  generation run (3/1/1 runs per configuration, again 300/100/100 frames, plus
+  `test_full` with all 33 frames of each test run) and compared with the frame-level
+  split of `splits.json`. Scripts, the split file and the result tables (predictions,
+  training logs, metrics with bootstrap intervals, paired comparison) are included;
+  checkpoints are not. The experiment root is a command-line argument or `EXP09_ROOT`.
+  Documented in `docs/datasets.md`.
 
 ## 2026-12-14: Documentation of pipeline, file formats and datasets
 

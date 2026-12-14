@@ -18,7 +18,7 @@ the code differ, these pages follow the code and say so in a "Note" paragraph.
 |---|---|
 | [pipeline.md](pipeline.md) | Components, call chain, setup and analysis phases, spawn scheduling, density metrics, polarization rendering and AoLP, hard-coded physics parameters |
 | [annotations.md](annotations.md) | Output files per measurement frame, file naming, oriented-box label format and its conversion to the Ultralytics OBB format, point CSV files, Gaussian density maps and their self-consistency check (paper Fig. 1D) |
-| [datasets.md](datasets.md) | How rendered frames become YOLO, YOLO-OBB and CSRNet datasets: splits, directory layout, `data.yaml` |
+| [datasets.md](datasets.md) | How rendered frames become YOLO, YOLO-OBB and CSRNet datasets: splits (frame-level and run-disjoint), directory layout, `data.yaml` |
 | [reproducibility.md](reproducibility.md) | Seeding, what is and is not deterministic, configuration archive, SQLite schema, parameter sweeps on a cluster, FAIR mapping |
 
 A small example dataset with oriented-box, point and density-map labels lies in
