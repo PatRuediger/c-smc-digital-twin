@@ -120,13 +120,40 @@ builds them on the fly from the CSV points each time a sample is loaded:
    CSRNet's output stride. Summation preserves the integral inside the covered area; for
    512 x 512 inputs the output is 64 x 64.
 
-As a consequence the integral of a density map equals the number of annotated points
-minus (a) points that share a pixel and (b) the kernel mass of points within about
-4 sigma (16 px) of the image border that falls outside. The code contains no check that
-compares the integral with the point count; `AnnotationPreprocessing.ipynb` visualises a
-full-resolution map for one random image.
+As a consequence the integral of a training density map equals the number of annotated
+points minus (a) points that share a pixel and (b) the kernel mass of points within about
+4 sigma (16 px) of the image border that falls outside. `AnnotationPreprocessing.ipynb`
+visualises a full-resolution map for one random image.
 
-> **Note.** The paper says the constant padding avoids edge artifacts and reports a
-> residual of typically below 2 %. Constant (zero) padding does not preserve mass at the
-> border; it truncates it. The size of the residual is not computed anywhere in this
-> repository.
+### Self-consistency check (paper Fig. 1D)
+
+`methods_comparison/make_fig2_multiformat.py` computes the check reported in panel D of
+the paper's Fig. 1 (mean residual -0.29 %, standard deviation 0.39 %, almost all frames
+within 2 %). For an evenly strided sample of about 800 labelled frames over all run
+folders it
+
+1. takes the strip centres `(x_c * 512, y_c * 512)` from the label files,
+2. rounds each to the nearest pixel of a 512 x 512 map; coincident points add up,
+3. applies `gaussian_filter(..., sigma=4, mode='reflect')`,
+4. reports `(sum(map) - N) / N` in percent, with `N` the number of label lines.
+
+Reflective boundary handling conserves the integral, so this check tests the conversion
+from points to density, not the training targets. **The training targets use zero
+padding** (`mode='constant'`, see the Gaussian filter step at the start of this section)
+together with truncated coordinates and non-accumulating points; their integral is
+lower for frames with strips near the border, as described above.
+The negative residual of the check comes entirely from strip centres that round to
+pixel 512, one past the last row or column, and are therefore dropped; this happens for
+strips whose clamped centre lies on the box border. On a strided quarter of the corpus,
+the drops explain the residual of every frame to within float32 precision.
+
+```
+python -m methods_comparison.make_fig2_multiformat --exp-root <path/to/Exp_09> --check-only
+python -m methods_comparison.make_fig2_multiformat --exp-root <path/to/Exp_09> --out fig1.pdf
+```
+
+`--check-only` prints the statistic (`n`, mean, standard deviation, range, share within
+2 %) without drawing the figure; `--sample-size` changes the sample size. Run on the
+paper's corpus it gives n = 789, mean -0.291 %, standard deviation 0.395 %, and 99.5 %
+of the frames within 2 %. The full figure also needs the frames of panels B and C, which
+are part of the example dataset (`examples/sample_dataset/`).

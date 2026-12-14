@@ -7,6 +7,11 @@
   the paper's YOLO11s-OBB detector (440 train / 220 val frames, one seed per
   configuration held out); `yolo/train_obb.py` trains on it. Paths are command-line
   arguments. Tests in `yolo/tests/`. Documented in `docs/datasets.md` (path 3).
+- `methods_comparison/make_fig2_multiformat.py` draws the paper's Fig. 1 and computes
+  the density-map self-consistency check of panel D (reflective boundary handling;
+  `--check-only` prints the statistic). The CSRNet training targets keep zero padding.
+  Documented in `docs/annotations.md`; the earlier note that the residual is computed
+  nowhere in the repository is removed.
 
 ## 2026-12-14: Documentation of pipeline, file formats and datasets
 

@@ -27,6 +27,17 @@ def test_vertical_box():
     assert ys == [0.4, 0.6]
 
 
+def test_parity_with_make_fig2_obb_polygon():
+    # normalised corners must equal make_fig2_multiformat._obb_polygon / 512 for a square image
+    sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
+    from methods_comparison.make_fig2_multiformat import _obb_polygon
+    x, y, L, W, a = 0.3123, 0.7742, 0.067, 0.02, 1.0844
+    ours = obb_to_corners(x, y, L, W, a)
+    theirs = [(px / 512.0, py / 512.0) for px, py in _obb_polygon(x, y, L, W, a, 512, 512)]
+    for o, t in zip(ours, theirs):
+        assert _approx(o, t, tol=1e-6)
+
+
 def test_dota_line_format_and_clamp():
     line = to_dota_line(0, 0.99, 0.99, 0.2, 0.05, 0.0, clamp=True)
     parts = line.split()
