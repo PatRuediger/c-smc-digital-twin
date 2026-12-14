@@ -4,13 +4,14 @@ A process-informed, photorealistic simulation pipeline that generates synthetic 
 
 ## Paper
 
-> **A Process-Informed, Photorealistic Synthetic Data Generator for Vision-Based Inline Inspection of C-SMC Strip Deposition**
+> **A Process-Informed, Photorealistic Digital Twin for Vision-Based Inline Inspection of C-SMC Strip Deposition**
 >
 > Patrick Flore, Fabian Roeder, Kevin Chen, Andreas Gebhard
 >
 > *Composites Part A: Applied Science and Manufacturing* -- under review
 >
-> Preprint available on request.
+> Preprint: [arXiv:2610.28050](https://arxiv.org/abs/2610.28050) (v1, the version of the
+> third review round). The revised version will replace it after acceptance.
 
 ## Architecture
 
@@ -149,12 +150,13 @@ A completed batch run produces:
 If you use this code in your research, please cite:
 
 ```bibtex
-@article{flore2025csmc_synth_data,
-  title={A Process-Informed, Photorealistic Synthetic Data Generator for Vision-Based Inline Inspection of {C-SMC} Strip Deposition},
+@article{flore2026csmc_digital_twin,
+  title={A Process-Informed, Photorealistic Digital Twin for Vision-Based Inline Inspection of {C-SMC} Strip Deposition},
   author={Flore, Patrick and R{\"o}der, Fabian and Chen, Kevin and Gebhard, Andreas},
   journal={Composites Part A: Applied Science and Manufacturing},
-  year={2025},
-  note={Under review}
+  year={2026},
+  note={Under review. Preprint arXiv:2610.28050},
+  doi={10.48550/arXiv.2610.28050}
 }
 ```
 
