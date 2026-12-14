@@ -3,10 +3,11 @@
 These pages describe how the pipeline in this repository is organised, which files it
 writes, and how the training datasets are assembled from them. They accompany the paper
 
-> P. Flore, F. Roeder, K. Chen, A. Gebhard. *A Process-Informed, Photorealistic Synthetic
-> Data Generator for Vision-Based Inline Inspection of C-SMC Strip Deposition.*
+> P. Flore, F. Roeder, K. Chen, A. Gebhard. *A Process-Informed, Photorealistic Digital
+> Twin for Vision-Based Inline Inspection of C-SMC Strip Deposition.*
 > Composites Part A: Applied Science and Manufacturing, under review.
-> Preprint: [arXiv:2610.28050](https://arxiv.org/abs/2610.28050)
+> Preprint: [arXiv:2610.28050](https://arxiv.org/abs/2610.28050) (v1, third review round;
+> the revised version with Appendices A and B follows after acceptance)
 
 and take the place of the software, file-format and dataset details that were moved out
 of the paper's methods section. The paper's Appendix A keeps the details needed to judge
