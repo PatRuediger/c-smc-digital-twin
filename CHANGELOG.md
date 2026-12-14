@@ -12,6 +12,12 @@
   `--check-only` prints the statistic). The CSRNet training targets keep zero padding.
   Documented in `docs/annotations.md`; the earlier note that the residual is computed
   nowhere in the repository is removed.
+- `examples/sample_dataset/`: eight synthetic frames (AoLP and four analyzer images,
+  six-field labels, trimmed database, run configurations) from three runs of two
+  configurations, with derived Ultralytics OBB labels, point CSV files and CSRNet
+  density maps. `examples/make_sample_dataset.py` builds it from a full corpus and
+  regenerates the derived files. `.gitignore` keeps the example's database and
+  configuration files.
 
 ## 2026-12-14: Documentation of pipeline, file formats and datasets
 

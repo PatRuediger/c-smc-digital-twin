@@ -17,9 +17,14 @@ the code differ, these pages follow the code and say so in a "Note" paragraph.
 | Page | Content |
 |---|---|
 | [pipeline.md](pipeline.md) | Components, call chain, setup and analysis phases, spawn scheduling, density metrics, polarization rendering and AoLP, hard-coded physics parameters |
-| [annotations.md](annotations.md) | Output files per measurement frame, file naming, oriented-box label format, point CSV files, Gaussian density maps |
-| [datasets.md](datasets.md) | How rendered frames become YOLO and CSRNet datasets: splits, directory layout, `data.yaml` |
+| [annotations.md](annotations.md) | Output files per measurement frame, file naming, oriented-box label format and its conversion to the Ultralytics OBB format, point CSV files, Gaussian density maps and their self-consistency check (paper Fig. 1D) |
+| [datasets.md](datasets.md) | How rendered frames become YOLO, YOLO-OBB and CSRNet datasets: splits, directory layout, `data.yaml` |
 | [reproducibility.md](reproducibility.md) | Seeding, what is and is not deterministic, configuration archive, SQLite schema, parameter sweeps on a cluster, FAIR mapping |
+
+A small example dataset with oriented-box, point and density-map labels lies in
+[`examples/sample_dataset/`](../examples/sample_dataset/README.md): eight synthetic
+frames from three runs, enough to run the dataset builders and to regenerate the
+paper's Fig. 1.
 
 Installation, configuration and the first run are covered in the top-level
 [README](../README.md#quickstart); the configuration keys are commented in
