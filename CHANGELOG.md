@@ -1,5 +1,13 @@
 # Changelog
 
+## 2026-12-14: OBB dataset builder, Fig. 1D check, example dataset
+
+- `yolo/obb_convert.py` converts the six-field oriented-box labels to the Ultralytics
+  OBB corner format. `yolo/build_obb_dataset.py` builds the run-disjoint AoLP dataset of
+  the paper's YOLO11s-OBB detector (440 train / 220 val frames, one seed per
+  configuration held out); `yolo/train_obb.py` trains on it. Paths are command-line
+  arguments. Tests in `yolo/tests/`. Documented in `docs/datasets.md` (path 3).
+
 ## 2026-12-14: Documentation of pipeline, file formats and datasets
 
 New folder `docs/` with the software and data details that accompany the paper

@@ -75,8 +75,10 @@ coordinates and normalised image coordinates coincide when the box is square, as
 The six-field line above is a centre-size-angle description. It is not the Ultralytics
 YOLO-OBB label format, which expects the class followed by four normalised corner points
 (`class x1 y1 x2 y2 x3 y3 x4 y4`). Training a YOLO-OBB model with Ultralytics therefore
-needs a conversion from these labels to corner points; this repository does not contain
-one. For axis-aligned detection the first five fields would have to be replaced by the
+needs a conversion from these labels to corner points. `yolo/obb_convert.py` does this
+(corners clamped to [0, 1], angle used as stored); `yolo/build_obb_dataset.py` applies it
+when it builds an OBB dataset (see [datasets.md](datasets.md#path-3-yolo-obb-dataset-of-the-oriented-detector)).
+For axis-aligned detection the first five fields would have to be replaced by the
 axis-aligned footprint. Both conversions must respect the y flip and the angle sign
 described above.
 
